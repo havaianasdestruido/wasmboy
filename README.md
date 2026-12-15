@@ -180,6 +180,19 @@ Please ensure all assets that are being loaded by the iframe embed, such as ROMs
 
 Analytics is used on this application simply for performance monitoring, and tracking popularity of the application. The analytics provider used is [Google Analytics](https://analytics.google.com/analytics/web/). Only basic user visit data is recorded / used.
 
+## Static site and GitHub Pages
+
+Build the demos as a static site into `build/` with:
+
+```sh
+npm ci --legacy-peer-deps --ignore-scripts
+npm run demo:pages
+```
+
+The output contains the debugger at the site root plus the benchmark, AMP, and iframe demos. It is suitable for static hosting, including a GitHub Pages project site (for example, `https://<owner>.github.io/wasmboy/`). The generated links and web app manifest use relative paths so they work beneath the repository subpath. The build also writes `.nojekyll` to the output.
+
+The GitHub Actions workflow in `.github/workflows/pages.yml` builds this output for pull requests and deploys it when changes are pushed to `master` (or when manually dispatched). To enable deployment for the repository, select **GitHub Actions** as the Pages build and deployment source in the repository's Pages settings.
+
 # Tests
 
 These are all currently known passing tests (by me), there may be more test roms out there that pass. Some tests may not pass, and that can either be because of the component it is testing is actually incorrect, or another component that the test is testing is not yet implemented, or is incorrect (e.g a lot of mooneye tests rely on Serial Interrupts, which this emulator has yet to implement). Feel free to open an issue or PR to add any more passing tests to this list 😄 . **The test names are listed from left to right, top to bottom**.
