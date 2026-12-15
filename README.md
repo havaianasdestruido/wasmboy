@@ -90,6 +90,17 @@ Try to test and aim for support on all major browsers (Chrome, Firefox, and Safa
 
 # Demo Applications
 
+### Static build and GitHub Pages
+
+The demo applications can be built as static files for GitHub Pages (or any other static web host):
+
+```sh
+npm ci --legacy-peer-deps
+npm run pages:build
+```
+
+The generated site is written to `build/` and includes a `.nojekyll` file so GitHub Pages serves the generated assets as-is. The debugger's entry point and web app manifest use relative URLs, so the site works both at the root of a domain and under a project path such as `https://<owner>.github.io/wasmboy/`. The `Build and deploy GitHub Pages` workflow builds the site for pull requests and deploys it after pushes to `master` or `main`; the repository's Pages source should be configured to use **GitHub Actions**.
+
 ### Debugger
 
 [Application Link](https://wasmboy.app/)
@@ -165,7 +176,14 @@ An Iframe embeddable version of WasmBoy. Simply provide information through [URL
 Add an iframe to your website like the following:
 
 ```html
-<iframe title="WasmBoy Iframe Embed" width="160" height="144" allowfullscreen="true" src="https://wasmboy.app/iframe/?[QUERY_PARAMS_GO_HERE]"> </iframe>
+<iframe
+  title="WasmBoy Iframe Embed"
+  width="160"
+  height="144"
+  allowfullscreen="true"
+  src="https://wasmboy.app/iframe/?[QUERY_PARAMS_GO_HERE]"
+>
+</iframe>
 ```
 
 The iframe is configured by adding [URL Query Params](https://en.wikipedia.org/wiki/Query_string). The configuration params are:
@@ -299,9 +317,12 @@ npm run benchmark:*
 
 # Commands for building / serving all available apps in wasmboy
 npm run demo:*
+
+# Commands for building the static site for GitHub Pages (or any static host)
+npm run pages:*
 ```
 
-Using the [gh-pages](https://www.npmjs.com/package/gh-pages) for debugger/demo deployment onto gh-pages.
+The `pages:build` script produces the static site in `build/`; the `Build and deploy GitHub Pages` workflow deploys it. The legacy `demo:deploy` / `gh-pages` scripts remain available for manual deployments.
 
 # Notable Projects
 
