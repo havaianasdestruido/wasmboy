@@ -97,6 +97,8 @@
     "demo:dist": "cp -r dist/ build/dist",
     "demo:gh-pages": "gh-pages -d build",
     "demo:deploy": "run-s demo:build demo:dist demo:cname demo:gh-pages",
+    "pages:build": "run-s demo:build demo:dist pages:nojekyll",
+    "pages:nojekyll": "touch build/.nojekyll",
     "wasmerboy:build": "asc demo/wasmerboy/index.ts -b demo/wasmerboy/dist/wasmerboy.wasm -O3 --converge --use abort=wasi_abort --runtime stub --memoryBase 8324096",
     "wasmerboy:start": "cd demo/wasmerboy && wapm run wasmerboy --dir=tobutobugirl tobutobugirl/tobutobugirl.gb && cd .."
   },
@@ -182,7 +184,7 @@
     "shared-gb": "git+https://github.com/torch2424/shared-gb-js.git",
     "source-map-loader": "^0.2.4",
     "stats-lite": "^2.2.0",
-    "svelte": "^3.19.2",
+    "svelte": "3.19.2",
     "terser": "^4.6.6",
     "traverse": "^0.6.6",
     "tslib": "^1.9.3",

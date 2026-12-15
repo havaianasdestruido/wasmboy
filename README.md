@@ -90,6 +90,17 @@ Try to test and aim for support on all major browsers (Chrome, Firefox, and Safa
 
 # Demo Applications
 
+### Static build and GitHub Pages
+
+The demo applications can be built as static files for GitHub Pages (or any static web host):
+
+```sh
+npm ci --legacy-peer-deps
+npm run pages:build
+```
+
+The generated site is written to `build/`. Paths used by the debugger and its web app manifest are relative, so the site works both at a domain root and under a project path such as `https://<owner>.github.io/wasmboy/`. The `Build and deploy GitHub Pages` workflow builds on pull requests and deploys after pushes to `master` or `main`. In repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+
 ### Debugger
 
 [Application Link](https://wasmboy.app/)
@@ -165,7 +176,14 @@ An Iframe embeddable version of WasmBoy. Simply provide information through [URL
 Add an iframe to your website like the following:
 
 ```html
-<iframe title="WasmBoy Iframe Embed" width="160" height="144" allowfullscreen="true" src="https://wasmboy.app/iframe/?[QUERY_PARAMS_GO_HERE]"> </iframe>
+<iframe
+  title="WasmBoy Iframe Embed"
+  width="160"
+  height="144"
+  allowfullscreen="true"
+  src="https://wasmboy.app/iframe/?[QUERY_PARAMS_GO_HERE]"
+>
+</iframe>
 ```
 
 The iframe is configured by adding [URL Query Params](https://en.wikipedia.org/wiki/Query_string). The configuration params are:
